@@ -492,7 +492,7 @@ function boot() {
 requestAnimationFrame(() => setTimeout(boot, 0));
 
 /* Contact form, unchanged from the live site: posts to the Cloudflare Worker that mails marketing@xrpixels.com
-   and aldo@uxconstellation.com (xrpixels.win/api/contact). */
+   and sales@xrpixels.com (xrpixels.win/api/contact). */
 (function () {
   var ENDPOINT = 'https://xrpixels.win/api/contact';
   var form = document.getElementById('contactForm');
