@@ -36,7 +36,7 @@ const ON = new Set(MODS.map(([x, y]) => x + ',' + y));
 {
   const hero = $('#hero'), cv = $('#gl'), px = $('#px'), g = px.getContext('2d');
   const parts = $$('.h span'), fades = [$('.hero-cta'), $('.meta')];
-  const reveal = $('.reveal'), revImg = $('.reveal img'), matrix = $('.matrix');
+  const reveal = $('.reveal'), revImg = $('.reveal .rv-v'), matrix = $('.matrix');
   const INK = '#9d8aff';
   let R = null, scene, cam, group, caps = [], mat;
   try { if (T) R = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); } catch (e) { R = null; }
@@ -476,7 +476,7 @@ function fail(err) {
   if (window.ScrollTrigger) ScrollTrigger.getAll().forEach(t => t.kill(true));
   const hero = document.getElementById('hero'), rv = document.querySelector('.reveal');
   if (rv && rv.parentElement !== hero) hero.appendChild(rv);
-  document.querySelectorAll('.h span, .hero-cta, .meta, .matrix, .reveal, .reveal img, .track, .pframe, .pframe img, .pframe video, .giant li, .w')
+  document.querySelectorAll('.h span, .hero-cta, .meta, .matrix, .reveal, .reveal .rv-v, .track, .pframe, .pframe img, .pframe video, .giant li, .w')
     .forEach(el => el.removeAttribute('style'));
   const top = document.getElementById('top'); top.classList.remove('compact'); top.dataset.theme = 'dark';
   document.getElementById('work').classList.remove('is-h');
