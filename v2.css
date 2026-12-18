@@ -81,7 +81,12 @@ canvas#px{pointer-events:none}
 .stage .reveal{position:absolute;inset:0;height:auto;opacity:0}
 .static-mark{position:absolute;left:50%;top:50%;width:min(30vw,440px);transform:translate(-50%,-52%);fill:var(--uv)}
 .hero-gl .static-mark{display:none}
-.reveal img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+/* race car hologram (portrait 480x848 phone footage): on wide screens the clip stands centred at full height over a
+   blurred, dimmed copy of its poster, so it is never upscaled 3x or cropped to a band; on phones it fills the frame */
+.reveal .rv-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(40px) brightness(.45) saturate(1.2);transform:scale(1.15)}
+.reveal .rv-v{position:absolute;left:0;right:0;bottom:0;margin:0 auto;display:block;height:108%;width:auto;max-width:none;object-fit:cover;object-position:50% 100%;box-shadow:0 0 120px 40px #03030599}
+/* the clip is 108% tall and bottom-anchored so its burned-in corner watermark sits above the frame, clear of the nav */
+@media (max-aspect-ratio:3/4){.reveal .rv-v{width:100%;box-shadow:none}}
 .reveal figcaption{position:absolute;right:var(--pad);bottom:6vh;text-align:right;display:flex;flex-direction:column;gap:10px;color:var(--fg)}
 .reveal figcaption .mono{align-self:flex-end;background:var(--void);padding:6px 8px;border-radius:4px}
 .reveal .rv-n{font:var(--disp);font-size:clamp(48px,8vw,140px);font-stretch:112.5%;letter-spacing:-.04em;color:var(--uv)}
